@@ -2,7 +2,8 @@
 
 ## Files and components
 
-- Put app components under `src/lib/components/app/<domain>/<doctype>/<component-type>/`. Put app-wide components such as `AppSidebar.svelte` and `AppTopBar.svelte` under `src/lib/components/app/share/`. Keep app components and shadcn-svelte primitives in separate directories.
+- Put app components under `src/lib/components/app/<domain>/<doctype>/<component-type>/`. Put app-wide components such as `AppLeftSidebar.svelte` and `AppTopBar.svelte` under `src/lib/components/app/share/`. Keep app components and shadcn-svelte primitives in separate directories.
+- Start with shadcn-svelte primitives in `src/lib/components/ui/`. Try existing props, variants, and composition first. When a feature belongs in the primitive, extend it while preserving its existing behavior. Use a native HTML element when the available primitives are a poor fit.
 - Use PascalCase for app component filenames. Prefix a component private to its parent with an underscore, such as `_RecordForm.svelte`. Use a PascalCase import name such as `RecordForm` when rendering that file.
 - Use kebab-case for TypeScript filenames. Split files by responsibility when useful. For example, use `constants.ts` for fixed values, `types.ts` for types, and `index.ts` for the folder's public entry point.
 - Use `.svelte.ts` for TypeScript modules that use Svelte runes. Name reactive controllers `<feature>.controller.svelte.ts`.
@@ -20,7 +21,23 @@ Edit `apps/starter/src/lib/app.config.ts` to set the public app name, descriptio
 
 ## Navigation
 
-The layout controller owns shared sidebar state. A route can supply secondary sidebar content through its layout. Mobile navigation reserves the first slot for Home, slots two through four for configured destinations, and the final slot for More. More opens a Drawer containing a searchable Command list of available routes.
+The layout controller owns shared sidebar state. A page or route layout can supply a sidebar with `onMount(() => layout.setLeftSidebar(SidebarComponent))` or `onMount(() => layout.setRightSidebar(SidebarComponent))`. The returned callback releases the registration on unmount and restores the previous sidebar or its default. The default left sidebar lists all app routes, and the default desktop right sidebar shows a centered empty state. The right sidebar is shown on desktop and can be collapsed from the top bar. Mobile navigation reserves the first slot for Home, slots two through four for configured destinations, and the final slot for More. More opens a Drawer containing a searchable Command list of available routes.
+
+Use `NavigationButton.svelte` for app navigation links. It provides a start-aligned row by default, an icon-only presentation with a tooltip for the desktop rail, and a stacked icon and label for mobile tabs. Rows match the exact page by default. Primary navigation can include descendant routes. The root layout provides the tooltip context.
+
+### Viewport references
+
+Use Tailwind's default breakpoints for the app shell. Keep the CSS utilities and the navigation overlay media queries aligned if you customize these thresholds.
+
+| Layout | Viewport width | Browser check |
+| --- | --- | --- |
+| Mobile | Below `md` (768 px) | 390 × 844 |
+| Tablet | `md` (768 px) through widths below `lg` (1024 px) | 820 × 900 |
+| Laptop | `lg` (1024 px) and up | 1280 × 900 |
+
+Register destinations in `src/lib/components/app/share/layout/navigation.ts`. Set the three optional mobile slots in `app.config.ts` by route ID. Use `null` for an empty slot. Settings registers its left sidebar in its route layout so both Settings pages share it. Appearance registers its own right sidebar to show theme details.
+
+The root stylesheet uses the [shadcn-svelte cursor rule](https://www.shadcn-svelte.com/docs/components/button#cursor) for enabled buttons and button roles.
 
 ## Typography
 
@@ -28,7 +45,7 @@ Use the shared `Text.svelte` component for app typography. The `as` prop sets th
 
 ## Shared form fields
 
-Import `InputField`, `NumberField`, `TextareaField`, `SingleSelectField`, and `MultipleSelectField` from `#lib/components/app/share/fields/index.js`. Give fields a label, pass validation text through `error`, and use `description` for hints. Bind to `value` when the parent needs to read or update the field.
+Import `InputField`, `NumberField`, `TextareaField`, `SingleSelectField`, and `MultipleSelectField` from `#lib/components/app/share/fields/index.js`. Use `label` for a visible label. When omitting it, give the control an accessible name with `aria-label` or `aria-labelledby`. Pass validation text through `error` and use `description` for hints. Bind to `value` when the parent needs to read or update the field.
 
 `InputField` and `NumberField` accept `prefixText` and `suffixText`, plus `prefixIcon`, `suffixIcon`, and `suffixActions` snippets. Give interactive suffix actions an accessible label and use button type `button` for actions that should keep the form open. A cleared number or single selection is `null`. A cleared multiple selection is an empty array.
 

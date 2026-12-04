@@ -20,7 +20,7 @@
 		onClear
 	}: {
 		attributes: FieldControlAttributes;
-		label: string;
+		label?: string;
 		options: readonly SelectOption[];
 		selected: readonly string[];
 		displayValue?: string;
@@ -61,7 +61,7 @@
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content align="start" class="w-(--bits-popover-anchor-width) min-w-40 p-0">
-			<Command.Root label={'Search ' + label}>
+			<Command.Root label={label ? 'Search ' + label : 'Search options'}>
 				<Command.Input placeholder="Search options…" />
 				<Command.List>
 					<Command.Empty>No options found.</Command.Empty>
@@ -92,7 +92,7 @@
 			type="button"
 			variant="ghost"
 			size="icon"
-			aria-label={'Clear ' + label}
+			aria-label={label ? 'Clear ' + label : 'Clear selection'}
 			onclick={() => {
 				onClear?.();
 				trigger?.focus();

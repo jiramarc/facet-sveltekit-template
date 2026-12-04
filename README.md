@@ -21,6 +21,10 @@ Open the configured app origin, `http://localhost:5173` by default. Run `pnpm ch
 
 The session lasts until the Facet access token expires, you sign out, or you restart the app. The `GET /api/session` endpoint returns `200` for a Facet session that can make API calls and `401` when sign-in is required.
 
+## Install the app
+
+Open the starter in an installable browser over HTTPS or on localhost. Use the browser's install option to launch the app in its own window. Set the display name, short name, and manifest colors in `apps/starter/src/lib/app.config.ts`. The PWA uses the network for Facet sign-in and records.
+
 The starter theme uses shadcn-svelte preset `b5vnF8Px2`.
 
 See the [implementation plan](plans/0001_facet-sveltekit-template.md) and [project conventions](conventions/).

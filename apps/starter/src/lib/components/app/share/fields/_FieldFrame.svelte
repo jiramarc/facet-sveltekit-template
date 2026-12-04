@@ -10,6 +10,8 @@
 		error,
 		required,
 		class: className,
+		'aria-label': ariaLabel,
+		'aria-labelledby': labelledBy,
 		'aria-describedby': describedBy,
 		children
 	}: FieldProps & { children: Snippet<[FieldControlAttributes]> } = $props();
@@ -20,6 +22,8 @@
 	const errorId = $derived(controlId + '-error');
 	const attributes: FieldControlAttributes = $derived({
 		id: controlId,
+		'aria-label': ariaLabel,
+		'aria-labelledby': labelledBy,
 		'aria-describedby':
 			[describedBy, description && descriptionId, error && errorId].filter(Boolean).join(' ') ||
 			undefined,
@@ -28,10 +32,12 @@
 </script>
 
 <Field.Field class={className} data-invalid={Boolean(error)}>
-	<Field.Label for={controlId}>
-		{label}
-		{#if required}<span aria-hidden="true">*</span>{/if}
-	</Field.Label>
+	{#if label}
+		<Field.Label for={controlId}>
+			{label}
+			{#if required}<span aria-hidden="true">*</span>{/if}
+		</Field.Label>
+	{/if}
 
 	{@render children(attributes)}
 

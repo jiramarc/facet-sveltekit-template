@@ -54,11 +54,13 @@ Each substep has its own implementation approval and a separate approval before 
 
 ### 3.4 Build the responsive shell and PWA
 
-- [ ] Build a laptop layout with a fixed icon-only rail and a collapsible secondary sidebar. Use a layout controller for sidebar state and let routes supply their sidebar content. Use Settings to demonstrate a route-specific menu.
-- [ ] Use a collapsible sidebar on tablets. On mobile, place Home first, reserve slots two through four for configured destinations, and place an ellipsis for More last. More opens a shadcn-svelte Drawer with a searchable Command list of every route available to the current user.
-- [ ] Add a web app manifest and icons for installation and standalone launch. Sign-in and record access use the network.
+- [x] Build a laptop layout with a fixed icon-only rail and a collapsible secondary sidebar. Use a layout controller for sidebar state and let pages or route layouts register a sidebar component with the layout controller. Use Settings to demonstrate a route-specific left sidebar and Appearance to demonstrate a collapsible desktop right sidebar. Use all routes as the default left content and a centered empty state as the default right content.
+- [x] Use a collapsible sidebar on tablets. On mobile, place Home first, reserve slots two through four for configured destinations, and place an ellipsis for More last. More opens a shadcn-svelte Drawer with a searchable Command list of every route available to the current user.
+- [x] Add a web app manifest and icons for installation and standalone launch. Sign-in and record access use the network.
 
 **Verify.** Check layout, navigation, and keyboard interaction at laptop, tablet, and mobile widths. Install the app in a supported browser and verify standalone launch.
+
+**Result.** Chrome passed the navigation and keyboard checks at 390, 820, and 1280 px, including the route-specific sidebar, mobile route search, and sign-out. Chrome reported no installability errors and launched the starter in standalone app-window mode. The frontend conventions record the Tailwind breakpoints and the shadcn-svelte cursor rule.
 
 ## 4. Scaffold a feature from a published domain
 

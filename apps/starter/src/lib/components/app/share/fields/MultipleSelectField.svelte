@@ -12,6 +12,8 @@
 		error,
 		required,
 		class: className,
+		'aria-label': ariaLabel,
+		'aria-labelledby': labelledBy,
 		'aria-describedby': describedBy,
 		options,
 		value = $bindable([]),
@@ -40,12 +42,14 @@
 	{error}
 	{required}
 	class={className}
+	aria-label={ariaLabel}
+	aria-labelledby={labelledBy}
 	aria-describedby={describedBy}
 >
 	{#snippet children(attributes: FieldControlAttributes)}
 		<SelectControl
 			{attributes}
-			{label}
+			label={label || ariaLabel}
 			{options}
 			{disabled}
 			{required}
@@ -57,7 +61,10 @@
 			onClear={clearable ? () => (value = []) : undefined}
 		/>
 		{#if selected.length}
-			<ul class="flex flex-wrap gap-1" aria-label={'Selected ' + label}>
+			<ul
+				class="flex flex-wrap gap-1"
+				aria-label={label || ariaLabel ? 'Selected ' + (label || ariaLabel) : 'Selected options'}
+			>
 				{#each selected as item (item.value)}
 					<li>
 						<Badge variant="secondary">

@@ -14,13 +14,7 @@
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button
-				{...props}
-				type="button"
-				variant="outline"
-				size="icon"
-				aria-label="Change color theme"
-			>
+			<Button {...props} type="button" variant="ghost" size="icon" aria-label="Change color theme">
 				<SunMoonIcon aria-hidden="true" />
 			</Button>
 		{/snippet}

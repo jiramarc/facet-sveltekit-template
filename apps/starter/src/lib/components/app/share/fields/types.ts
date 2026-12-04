@@ -1,20 +1,23 @@
+import type { LucideIcon } from '@lucide/svelte';
 import type { Snippet } from 'svelte';
 
 export type FieldProps = {
-	label: string;
+	label?: string;
 	id?: string;
 	description?: string;
 	error?: string;
 	required?: boolean;
 	class?: string;
+	'aria-label'?: string;
+	'aria-labelledby'?: string;
 	'aria-describedby'?: string;
 };
 
 export type InputAdornments = {
 	prefixText?: string;
-	prefixIcon?: Snippet;
+	prefixIcon?: LucideIcon;
 	suffixText?: string;
-	suffixIcon?: Snippet;
+	suffixIcon?: LucideIcon;
 	suffixActions?: Snippet;
 };
 
@@ -34,6 +37,8 @@ export type SelectFieldProps = FieldProps & {
 
 export type FieldControlAttributes = {
 	id: string;
+	'aria-label'?: string;
+	'aria-labelledby'?: string;
 	'aria-describedby': string | undefined;
 	'aria-invalid': true | undefined;
 };

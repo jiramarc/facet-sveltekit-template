@@ -10,6 +10,8 @@
 		error,
 		required,
 		class: className,
+		'aria-label': ariaLabel,
+		'aria-labelledby': labelledBy,
 		'aria-describedby': describedBy,
 		options,
 		value = $bindable(null),
@@ -31,12 +33,14 @@
 	{error}
 	{required}
 	class={className}
+	aria-label={ariaLabel}
+	aria-labelledby={labelledBy}
 	aria-describedby={describedBy}
 >
 	{#snippet children(attributes)}
 		<SelectControl
 			{attributes}
-			{label}
+			label={label || ariaLabel}
 			{options}
 			{disabled}
 			{required}

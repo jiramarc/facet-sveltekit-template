@@ -31,9 +31,9 @@
 	<Collapsible.Content class="mt-4 space-y-3">
 		<Text variant="muted">
 			{#if mode === 'setup'}
-				In Facet, go to <strong>Configure → Apps</strong> and register a web app you host.
+				In Facet, go to <strong>Configure → Apps</strong> and register a web app you host. <br />
 			{:else}
-				Open your app registration in Facet under <strong>Configure → Apps</strong>.
+				Open your app registration in Facet under <strong>Configure → Apps</strong>. <br />
 			{/if}
 			Use these values in <strong>Origins and Redirects</strong>.
 		</Text>

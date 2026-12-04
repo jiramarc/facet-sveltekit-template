@@ -18,6 +18,8 @@
 		error,
 		required,
 		class: className,
+		'aria-label': ariaLabel,
+		'aria-labelledby': labelledBy,
 		'aria-describedby': describedBy,
 		value = $bindable(null),
 		prefixText,
@@ -36,6 +38,8 @@
 	{error}
 	{required}
 	class={className}
+	aria-label={ariaLabel}
+	aria-labelledby={labelledBy}
 	aria-describedby={describedBy}
 >
 	{#snippet children(attributes)}

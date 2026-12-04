@@ -1,24 +1,27 @@
 <script lang="ts">
 	import * as InputGroup from '#lib/components/ui/input-group/index.js';
+	import type { LucideIcon } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 
 	let {
 		align,
 		text,
-		icon,
+		icon: Icon,
 		actions
 	}: {
 		align: 'inline-start' | 'inline-end';
 		text?: string;
-		icon?: Snippet;
+		icon?: LucideIcon;
 		actions?: Snippet;
 	} = $props();
 </script>
 
-{#if text || icon || actions}
+{#if text || Icon || actions}
 	<InputGroup.Addon {align}>
-		{#if icon}
-			<span class="inline-flex" aria-hidden="true">{@render icon()}</span>
+		{#if Icon}
+			<span class="inline-flex" aria-hidden="true">
+				<Icon class="size-4" />
+			</span>
 		{/if}
 		{#if text}<InputGroup.Text>{text}</InputGroup.Text>{/if}
 		{@render actions?.()}
