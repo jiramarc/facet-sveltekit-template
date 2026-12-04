@@ -12,11 +12,13 @@ Build a starter that developers can clone, connect to their own Facet instance, 
 
 ## 2. Connect Facet sign-in and protect app routes
 
-- [ ] Build a sign-in page and SvelteKit endpoints for Facet OAuth with PKCE and state validation. Keep access tokens in a process-local server session. Give the browser an HTTP-only session cookie.
-- [ ] Protect pages in the signed-in layout. Preserve the requested app path through sign-in. Protect API endpoints separately and return a consistent `401` response when the session is missing or expired.
-- [ ] Keep configuration, session handling, access-token checks, the Facet SDK client, and API error mapping in server-only modules under `src/lib/server/`.
+- [x] Build a sign-in page and SvelteKit endpoints for Facet OAuth with PKCE and state validation. Keep access tokens in a process-local server session. Give the browser an HTTP-only session cookie.
+- [x] Protect pages in the signed-in layout. Preserve the requested app path through sign-in. Protect API endpoints separately and return a consistent `401` response when the session is missing or expired.
+- [x] Keep configuration, session handling, access-token checks, the Facet SDK client, and API error mapping in server-only modules under `src/lib/server/`.
 
 **Verify.** Sign in through a protected deep link, return to that link after OAuth, then confirm sign-out and session expiry take effect for pages and API requests. Restarting the app process clears local sessions.
+
+**Result.** Verified against a disposable Facet 0.2.5 instance using the built SvelteKit app. The OAuth round trip returned to the requested URL, the Facet SDK accepted the session, and the protected page and API rejected expired or ended sessions. State mismatch and callback replay were rejected.
 
 ## 3. Build the responsive shell and PWA
 

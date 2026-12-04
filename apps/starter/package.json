@@ -46,6 +46,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@facetapp/sdk": "^0.1.0",
 		"date-fns": "^4.1.0"
 	}
 }

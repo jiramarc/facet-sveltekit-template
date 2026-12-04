@@ -11,7 +11,15 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Vite. Run `pnpm check`, `pnpm lint`, `pnpm format:check`, and `pnpm build` from the workspace root. Use `pnpm format` to apply formatting.
+Open the configured app origin, `http://localhost:5173` by default. Run `pnpm check`, `pnpm lint`, `pnpm format:check`, and `pnpm build` from the workspace root. Use `pnpm format` to apply formatting.
+
+## Connect Facet sign-in
+
+1. In Facet, open **Configure → Apps** and register a web app you host. Set its redirect URI to `http://localhost:5173/auth/callback`, grant access to the doctypes it will use, publish the app, and copy its client ID.
+2. Copy `apps/starter/.env.example` to `apps/starter/.env`. Set `FACET_URL` to your Facet origin and `FACET_CLIENT_ID` to the generated client ID. If you use another app origin, update `APP_ORIGIN` and the registered callback together.
+3. Start the app with `pnpm dev` and select **Sign in with Facet**. If Facet uses a local Caddy certificate, trust its public root certificate in your browser and start Node with `NODE_EXTRA_CA_CERTS` set to the absolute path of that certificate.
+
+The session lasts until the Facet access token expires, you sign out, or you restart the app. The `GET /api/session` endpoint returns `200` for a Facet session that can make API calls and `401` when sign-in is required.
 
 The starter theme uses shadcn-svelte preset `b5vnF8Px2`.
 
