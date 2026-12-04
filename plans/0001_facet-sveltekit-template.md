@@ -34,11 +34,13 @@ Each substep has its own implementation approval and a separate approval before 
 
 ### 3.2 Build reusable app fields
 
-- [ ] Add `InputField.svelte`, `NumberField.svelte`, `TextareaField.svelte`, `SingleSelectField.svelte`, and `MultipleSelectField.svelte` under the shared app components.
-- [ ] Use shadcn-svelte Field for labels, descriptions, and validation errors. Use InputGroup for the text and number fields so each can render prefix text or an icon, plus suffix text, an icon, or actions.
-- [ ] Use the shadcn-svelte Combobox pattern with Command and Popover for both select fields, with single and multiple selection respectively.
+- [x] Add `InputField.svelte`, `NumberField.svelte`, `TextareaField.svelte`, `SingleSelectField.svelte`, and `MultipleSelectField.svelte` under the shared app components.
+- [x] Use shadcn-svelte Field for labels, descriptions, and validation errors. Use InputGroup for the text and number fields so each can render prefix text or an icon, plus suffix text, an icon, or actions.
+- [x] Use the shadcn-svelte Combobox pattern with Command and Popover for both select fields, with single and multiple selection respectively.
 
 **Verify.** Exercise labels, validation messages, keyboard interaction, text and number adornments, and selecting, clearing, and removing options.
+
+**Result.** Verified all five fields in Chrome using an isolated form. Checks covered associated labels and validation messages, input adornments and actions, clearing numbers, keyboard selection, and form submission values for single and multiple selections.
 
 ### 3.3 Apply the components to existing pages
 
