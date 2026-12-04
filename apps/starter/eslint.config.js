@@ -37,8 +37,17 @@ export default defineConfig(
 		}
 	},
 	{
-		// Override or add rule settings here, such as:
-		// 'svelte/button-has-type': 'error'
-		rules: {}
+		// The registry primitives are also checked by svelte-check. ESLint cannot infer
+		// the types of props forwarded between their .svelte modules.
+		files: ['src/lib/components/ui/**/*.{svelte,ts}'],
+		extends: [ts.configs.disableTypeChecked],
+		rules: {
+			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
+		}
+	},
+	{
+		files: ['src/lib/components/ui/button/button.svelte'],
+		// The caller supplies either a resolved app path or an external href.
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
 	}
 );

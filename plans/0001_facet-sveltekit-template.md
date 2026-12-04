@@ -20,9 +20,35 @@ Build a starter that developers can clone, connect to their own Facet instance, 
 
 **Result.** Verified against a disposable Facet 0.2.5 instance using the built SvelteKit app. The OAuth round trip returned to the requested URL, the Facet SDK accepted the session, and the protected page and API rejected expired or ended sessions. State mismatch and callback replay were rejected.
 
-## 3. Build the responsive shell and PWA
+## 3. Install UI components, build fields, and assemble the app shell
 
-- [ ] Build a laptop layout with a fixed icon-only rail and a collapsible secondary sidebar. Use a layout controller for the sidebar state and let each route supply its sidebar content. Use Settings to demonstrate a route-specific menu.
+Each substep has its own implementation approval and a separate approval before its commit and push.
+
+### 3.1 Install the shadcn-svelte component set
+
+- [x] Install the full standard shadcn-svelte component set using the existing `b5vnF8Px2` preset. Keep the generated primitives in `src/lib/components/ui/` and record their dependencies in the workspace lockfile.
+
+**Verify.** List the installed components and run a frozen install, type checks, lint, formatting checks, and the build.
+
+**Result.** The Nova registry installed 62 component groups from the existing preset. A fresh frozen-lockfile install, Svelte type checks, lint, format checks, and the build passed.
+
+### 3.2 Build reusable app fields
+
+- [ ] Add `InputField.svelte`, `NumberField.svelte`, `TextareaField.svelte`, `SingleSelectField.svelte`, and `MultipleSelectField.svelte` under the shared app components.
+- [ ] Use shadcn-svelte Field for labels, descriptions, and validation errors. Use InputGroup for the text and number fields so each can render prefix text or an icon, plus suffix text, an icon, or actions.
+- [ ] Use the shadcn-svelte Combobox pattern with Command and Popover for both select fields, with single and multiple selection respectively.
+
+**Verify.** Exercise labels, validation messages, keyboard interaction, text and number adornments, and selecting, clearing, and removing options.
+
+### 3.3 Apply the components to existing pages
+
+- [ ] Use the installed UI and shared app components where they fit the existing sign-in and home pages. Use Button and Card for the existing actions and surfaces.
+
+**Verify.** The sign-in setup instructions, OAuth entry point, and sign-out form still work after the component changes.
+
+### 3.4 Build the responsive shell and PWA
+
+- [ ] Build a laptop layout with a fixed icon-only rail and a collapsible secondary sidebar. Use a layout controller for sidebar state and let routes supply their sidebar content. Use Settings to demonstrate a route-specific menu.
 - [ ] Use a collapsible sidebar on tablets. On mobile, place Home first, reserve slots two through four for configured destinations, and place an ellipsis for More last. More opens a shadcn-svelte Drawer with a searchable Command list of every route available to the current user.
 - [ ] Add a web app manifest and icons for installation and standalone launch. Sign-in and record access use the network.
 
