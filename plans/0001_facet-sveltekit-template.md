@@ -62,7 +62,11 @@ Each substep has its own implementation approval and a separate approval before 
 
 **Result.** Chrome passed the navigation and keyboard checks at 390, 820, and 1280 px, including the route-specific sidebar, mobile route search, and sign-out. Chrome reported no installability errors and launched the starter in standalone app-window mode. The frontend conventions record the Tailwind breakpoints and the shadcn-svelte cursor rule.
 
-## 4. Scaffold a feature from a published domain
+## 4. Refine the app shell
+
+See the [approved Step 4 plan](0002_app-shell-refinements.md) for settings, sidebar policies, the account menu, and the command palette.
+
+## 5. Scaffold a feature from a published domain
 
 - [ ] Read local Facet domain YAML for a published domain and let the developer select a doctype. Generate a server-side resource registry entry, field configuration, a typed `BackendDataSource` subclass, and a starter page wired to a reusable CRUD controller. The base class exposes `list()`, `get()`, `create()`, `update()`, and `delete()`.
 - [ ] Use explicit, editable collection aliases. The collection route at `/api/<domain>/<plural-doctype>` handles list and create. The record route at `/api/<domain>/<plural-doctype>/<id>` handles get, update, and delete. Shared handlers resolve each resource through the server-side registry and validate incoming data.
@@ -71,7 +75,7 @@ Each substep has its own implementation approval and a separate approval before 
 
 **Verify.** Scaffold from published domain YAML and run all five operations as a write-capable user. Use a read-only user to confirm read access, hidden write actions, and server-side rejection of a direct write. Verify that an unregistered collection does not resolve.
 
-## 5. Document and verify the fresh-clone path
+## 6. Document and verify the fresh-clone path
 
 - [ ] Write `FRONTEND_CONVENTIONS.md`. Place app components in `src/lib/components/app/<domain>/<doctype>/<component-type>/` and shared app components in `src/lib/components/app/share/`. Use PascalCase for app components, an underscore for private children such as `_RecordForm.svelte`, and kebab-case for TypeScript file names.
 - [ ] Document the controller pattern. The parent creates one controller for its component tree and sets it in typed Svelte context. Children read that instance for shared state and actions. Use `*.controller.svelte.ts` for reactive controllers and split out files such as `constants.ts`, `types.ts`, and `index.ts` when they have distinct responsibilities.

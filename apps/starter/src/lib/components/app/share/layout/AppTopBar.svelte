@@ -9,7 +9,6 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
-	import ModeSwitcher from '#lib/components/app/share/mode-switcher/ModeSwitcher.svelte';
 	import { getLayoutController } from '#lib/states/layout/layout.controller.svelte.js';
 	import NavigationButton from './NavigationButton.svelte';
 	import { primaryNavigation } from './navigation.js';
@@ -56,31 +55,31 @@
 		</Sheet.Root>
 	</div>
 
-	<Button
-		type="button"
-		variant="ghost"
-		size="icon"
-		class="hidden lg:inline-flex"
-		aria-controls="app-secondary-sidebar"
-		aria-expanded={layout.leftSidebar.open}
-		aria-label={layout.leftSidebar.open ? 'Collapse sidebar' : 'Expand sidebar'}
-		onclick={() => layout.toggleLeftSidebar()}
-	>
-		{#if layout.leftSidebar.open}
-			<PanelLeftCloseIcon aria-hidden="true" />
-		{:else}
-			<PanelLeftOpenIcon aria-hidden="true" />
-		{/if}
-	</Button>
-
-	<div class="ms-auto flex items-center gap-2">
-		<ModeSwitcher />
-
+	{#if layout.leftSidebar.showToggle}
 		<Button
 			type="button"
 			variant="ghost"
 			size="icon"
 			class="hidden lg:inline-flex"
+			aria-controls="app-secondary-sidebar"
+			aria-expanded={layout.leftSidebar.open}
+			aria-label={layout.leftSidebar.open ? 'Collapse sidebar' : 'Expand sidebar'}
+			onclick={() => layout.toggleLeftSidebar()}
+		>
+			{#if layout.leftSidebar.open}
+				<PanelLeftCloseIcon aria-hidden="true" />
+			{:else}
+				<PanelLeftOpenIcon aria-hidden="true" />
+			{/if}
+		</Button>
+	{/if}
+
+	{#if layout.rightSidebar.showToggle}
+		<Button
+			type="button"
+			variant="ghost"
+			size="icon"
+			class="ms-auto hidden lg:inline-flex"
 			aria-controls="app-right-sidebar"
 			aria-expanded={layout.rightSidebar.open}
 			aria-label={layout.rightSidebar.open ? 'Collapse right sidebar' : 'Expand right sidebar'}
@@ -92,5 +91,5 @@
 				<PanelRightOpenIcon aria-hidden="true" />
 			{/if}
 		</Button>
-	</div>
+	{/if}
 </header>

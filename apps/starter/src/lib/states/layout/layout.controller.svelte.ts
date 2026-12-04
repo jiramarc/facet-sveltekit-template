@@ -4,59 +4,70 @@ import DefaultLeftSidebar from '#lib/components/app/share/layout/DefaultLeftSide
 import DefaultRightSidebar from '#lib/components/app/share/layout/DefaultRightSidebar.svelte';
 import type { SidebarState } from './layout.types';
 
+type SidebarOptions = Partial<Pick<SidebarState, 'open' | 'showToggle'>>;
+
+const defaultLeftSidebar: SidebarState = {
+	open: true,
+	showToggle: true,
+	component: DefaultLeftSidebar
+};
+
+const defaultRightSidebar: SidebarState = {
+	open: false,
+	showToggle: true,
+	component: DefaultRightSidebar
+};
+
 export class LayoutController {
-	leftSidebar = $state<SidebarState>({
-		open: true,
-		component: DefaultLeftSidebar
-	});
-	rightSidebar = $state<SidebarState>({
-		open: true,
-		component: DefaultRightSidebar
-	});
+	#defaultLeftSidebar = $state({ ...defaultLeftSidebar });
+	#defaultRightSidebar = $state({ ...defaultRightSidebar });
+	#leftSidebarRegistrations = new SvelteMap<symbol, SidebarState>();
+	#rightSidebarRegistrations = new SvelteMap<symbol, SidebarState>();
+
+	leftSidebar = $derived(
+		Array.from(this.#leftSidebarRegistrations.values()).at(-1) ?? this.#defaultLeftSidebar
+	);
+	rightSidebar = $derived(
+		Array.from(this.#rightSidebarRegistrations.values()).at(-1) ?? this.#defaultRightSidebar
+	);
 	tabletSidebarOpen = $state(false);
-	#leftSidebarRegistrations = new SvelteMap<symbol, Component>();
-	#rightSidebarRegistrations = new SvelteMap<symbol, Component>();
 
-	setLeftSidebar(component: Component) {
-		return this.#registerSidebar(
-			this.leftSidebar,
-			this.#leftSidebarRegistrations,
-			component,
-			DefaultLeftSidebar
-		);
+	setLeftSidebar(component: Component, options: SidebarOptions = {}) {
+		return this.#registerSidebar(this.#leftSidebarRegistrations, {
+			...defaultLeftSidebar,
+			...options,
+			component
+		});
 	}
 
-	setRightSidebar(component: Component) {
-		return this.#registerSidebar(
-			this.rightSidebar,
-			this.#rightSidebarRegistrations,
-			component,
-			DefaultRightSidebar
-		);
+	setRightSidebar(component: Component, options: SidebarOptions = {}) {
+		return this.#registerSidebar(this.#rightSidebarRegistrations, {
+			...defaultRightSidebar,
+			...options,
+			component
+		});
 	}
 
-	#registerSidebar(
-		sidebar: SidebarState,
-		registrations: SvelteMap<symbol, Component>,
-		component: Component,
-		defaultSidebar: Component
-	) {
+	#registerSidebar(registrations: SvelteMap<symbol, SidebarState>, initialState: SidebarState) {
 		const registration = Symbol();
-		registrations.set(registration, component);
-		sidebar.component = component;
+		const sidebar = $state({ ...initialState });
+		registrations.set(registration, sidebar);
 
 		return () => {
 			registrations.delete(registration);
-			sidebar.component = Array.from(registrations.values()).at(-1) ?? defaultSidebar;
 		};
 	}
 
+	openLeftSidebar() {
+		if (this.leftSidebar.showToggle) this.leftSidebar.open = true;
+	}
+
 	toggleLeftSidebar() {
-		this.leftSidebar.open = !this.leftSidebar.open;
+		if (this.leftSidebar.showToggle) this.leftSidebar.open = !this.leftSidebar.open;
 	}
 
 	toggleRightSidebar() {
-		this.rightSidebar.open = !this.rightSidebar.open;
+		if (this.rightSidebar.showToggle) this.rightSidebar.open = !this.rightSidebar.open;
 	}
 }
 

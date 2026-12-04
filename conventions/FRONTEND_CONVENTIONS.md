@@ -21,7 +21,7 @@ Edit `apps/starter/src/lib/app.config.ts` to set the public app name, descriptio
 
 ## Navigation
 
-The layout controller owns shared sidebar state. A page or route layout can supply a sidebar with `onMount(() => layout.setLeftSidebar(SidebarComponent))` or `onMount(() => layout.setRightSidebar(SidebarComponent))`. The returned callback releases the registration on unmount and restores the previous sidebar or its default. The default left sidebar lists all app routes, and the default desktop right sidebar shows a centered empty state. The right sidebar is shown on desktop and can be collapsed from the top bar. Mobile navigation reserves the first slot for Home, slots two through four for configured destinations, and the final slot for More. More opens a Drawer containing a searchable Command list of available routes.
+The layout controller owns shared sidebar state. A page or route layout can register content with `setLeftSidebar(Component, options)` or `setRightSidebar(Component, options)` in `onMount`. Use `open` for the initial state and `showToggle` to control the desktop toggle. Return the registration's cleanup callback to restore the previous registration or the app defaults. Use `BlankSidebar.svelte` when a side has no content. Home opens the default left sidebar and keeps the right sidebar closed with its toggle available. Settings registers its left sidebar and keeps its right sidebar closed with the toggle hidden. Mobile navigation reserves the first slot for Home, slots two through four for configured destinations, and the final slot for More. More opens a Drawer containing a searchable Command list of app routes.
 
 Use `NavigationButton.svelte` for app navigation links. It provides a start-aligned row by default, an icon-only presentation with a tooltip for the desktop rail, and a stacked icon and label for mobile tabs. Rows match the exact page by default. Primary navigation can include descendant routes. The root layout provides the tooltip context.
 
@@ -35,13 +35,15 @@ Use Tailwind's default breakpoints for the app shell. Keep the CSS utilities and
 | Tablet | `md` (768 px) through widths below `lg` (1024 px) | 820 × 900 |
 | Laptop | `lg` (1024 px) and up | 1280 × 900 |
 
-Register destinations in `src/lib/components/app/share/layout/navigation.ts`. Set the three optional mobile slots in `app.config.ts` by route ID. Use `null` for an empty slot. Settings registers its left sidebar in its route layout so both Settings pages share it. Appearance registers its own right sidebar to show theme details.
+Register destinations in `src/lib/components/app/share/layout/navigation.ts`. Set the three optional mobile slots in `app.config.ts` by route ID. Use `null` for an empty slot. Settings registers its sidebar policy in the route layout, so all Settings pages share it.
 
 The root stylesheet uses the [shadcn-svelte cursor rule](https://www.shadcn-svelte.com/docs/components/button#cursor) for enabled buttons and button roles.
 
 ## Typography
 
 Use the shared `Text.svelte` component for app typography. The `as` prop sets the HTML element and defaults to `p`. The `variant` prop sets the visual style and defaults to the style for that element. For example, `<Text as="h1" variant="h3">` keeps the page's top-level heading and uses the compact heading style. Use native list items within list variants and the shadcn-svelte Table components for tabular data.
+
+Use `SettingItem.svelte` for a shadcn-svelte Item with a title, optional description, and `action` snippet. The snippet supplies the control and its accessible name. The row stacks the control under the description on narrow screens. Use `<ModeSwitcher trigger="labeled" />` to show the selected mode in a settings row. The default trigger is icon-only.
 
 ## Shared form fields
 

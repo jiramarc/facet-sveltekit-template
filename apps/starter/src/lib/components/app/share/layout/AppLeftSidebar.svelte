@@ -13,11 +13,7 @@
 		class="flex w-14 shrink-0 flex-col items-center gap-1 p-2 pt-3"
 	>
 		{#each primaryNavigation as item (item.id)}
-			<NavigationButton
-				{item}
-				presentation="icon"
-				onclick={() => (layout.leftSidebar.open = true)}
-			/>
+			<NavigationButton {item} presentation="icon" onclick={() => layout.openLeftSidebar()} />
 		{/each}
 	</nav>
 
