@@ -8,5 +8,6 @@ Each plan should explain the goal, break the work into numbered steps, and inclu
 
 1. Explain what the upcoming step will change and how it will be verified. Ask for approval and wait before starting.
 2. Implement the approved step and run its verification checks. Record the result in the plan and identify any remaining verification.
-3. Commit and push the completed step with a descriptive Conventional Commit message. Report the commit and the verification result.
-4. Explain the next step and request its approval. If the scope changes, agree on the revised plan before implementing that change.
+3. Summarize the changes, verification results, and proposed Conventional Commit message. Ask for approval to commit and push, and wait for it.
+4. Commit and push the approved changes. Report the commit and push result.
+5. Explain the next step and request its approval. If the scope changes, agree on the revised plan before implementing that change.

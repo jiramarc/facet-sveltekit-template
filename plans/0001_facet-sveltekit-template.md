@@ -4,9 +4,9 @@ Build a starter that developers can clone, connect to their own Facet instance, 
 
 ## 1. Set up the workspace
 
-- [ ] Create a standalone pnpm workspace with one Svelte 5 and SvelteKit TypeScript app in `apps/starter/`.
-- [ ] Configure Tailwind CSS, shadcn-svelte, date-fns, svelte-check, ESLint for Svelte and TypeScript, and Prettier with Svelte support.
-- [ ] Add root commands for development, type checking, linting, formatting, and building. Commit the workspace lockfile and an example environment file.
+- [x] Create a standalone pnpm workspace with one Svelte 5 and SvelteKit TypeScript app in `apps/starter/`.
+- [x] Configure Tailwind CSS, shadcn-svelte, date-fns, svelte-check, ESLint for Svelte and TypeScript, and Prettier with Svelte support.
+- [x] Add root commands for development, type checking, linting, formatting, and building. Commit the workspace lockfile and an example environment file.
 
 **Verify.** A fresh install can run the checks and build from the workspace root.
 

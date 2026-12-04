@@ -1,0 +1,17 @@
+{
+	"name": "facet-sveltekit-template",
+	"private": true,
+	"packageManager": "pnpm@10.15.1",
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"scripts": {
+		"dev": "pnpm --filter @facet-template/starter dev",
+		"check": "pnpm -r run check",
+		"lint": "pnpm -r run lint",
+		"format": "pnpm -r run format",
+		"format:check": "pnpm -r run format:check",
+		"build": "pnpm -r run build",
+		"preview": "pnpm --filter @facet-template/starter preview"
+	}
+}
