@@ -1,6 +1,5 @@
 <script lang="ts">
-	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
-	import XIcon from '@lucide/svelte/icons/x';
+	import { ChevronsUpDownIcon, XIcon } from '@lucide/svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';

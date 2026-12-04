@@ -1,5 +1,5 @@
 <script lang="ts">
-	import XIcon from '@lucide/svelte/icons/x';
+	import { XIcon } from '@lucide/svelte';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import FieldFrame from './_FieldFrame.svelte';
 	import SelectControl from './_SelectControl.svelte';

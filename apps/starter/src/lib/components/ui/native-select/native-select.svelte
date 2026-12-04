@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import { ChevronDownIcon } from '@lucide/svelte';
 	import { cn, type WithElementRef } from '#lib/utils.js';
 	import type { HTMLSelectAttributes } from 'svelte/elements';
 

@@ -44,9 +44,13 @@ Each substep has its own implementation approval and a separate approval before 
 
 ### 3.3 Apply the components to existing pages
 
-- [ ] Use the installed UI and shared app components where they fit the existing sign-in and home pages. Use Button and Card for the existing actions and surfaces.
+- [x] Use the installed UI and shared app components where they fit the existing sign-in and home pages. Use Button and Card for the existing actions and surfaces.
+- [x] Add shared shadcn-style typography and handle ready, retry, setup, and wrong-origin sign-in states in private app components. Use a Collapsible for context-specific help and a copyable CodeBlock for the initial environment example.
+- [x] Keep SignInCard under the auth cards and share its page frame through the auth route layout. Centralize the app identity, default theme, and project links in `src/lib/app.config.ts`. Add a shared ModeSwitcher to the auth layout, with reusable Light, Dark, and System options.
 
 **Verify.** The sign-in setup instructions, OAuth entry point, and sign-out form still work after the component changes.
+
+**Result.** Chrome checks covered all four sign-in states, keyboard disclosure, copying the setup example, semantic headings, OAuth sign-in and deep-link return through a local test provider, and sign-out. Type checks, lint, formatting, and the build passed.
 
 ### 3.4 Build the responsive shell and PWA
 
