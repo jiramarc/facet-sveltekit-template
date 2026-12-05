@@ -7,6 +7,7 @@
 		PanelRightOpenIcon
 	} from '@lucide/svelte';
 	import { MediaQuery } from 'svelte/reactivity';
+	import AccountDropdown from '#lib/components/app/share/account/AccountDropdown.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
 	import { getLayoutController } from '#lib/states/layout/layout.controller.svelte.js';
@@ -92,4 +93,7 @@
 			{/if}
 		</Button>
 	{/if}
+	<div class="ms-auto lg:hidden">
+		<AccountDropdown placement="topbar" />
+	</div>
 </header>

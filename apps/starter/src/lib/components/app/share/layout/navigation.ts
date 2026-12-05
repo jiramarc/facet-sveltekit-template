@@ -1,5 +1,11 @@
 import type { Path } from '$app/types';
-import { HouseIcon, SettingsIcon, SunMoonIcon, type LucideIcon } from '@lucide/svelte';
+import {
+	HouseIcon,
+	SettingsIcon,
+	SunMoonIcon,
+	UserRoundIcon,
+	type LucideIcon
+} from '@lucide/svelte';
 
 export interface NavigationItem {
 	id: string;
@@ -29,15 +35,24 @@ export const settingsAppearanceNavigation: NavigationItem = {
 	icon: SunMoonIcon
 } as const;
 
-export const primaryNavigation = [homeNavigation, settingsGeneralNavigation] as const;
-export const allNavigation = [...primaryNavigation, settingsAppearanceNavigation] as const;
+export const settingsProfileNavigation: NavigationItem = {
+	id: 'profile',
+	route: '/settings/profile',
+	label: 'Profile',
+	icon: UserRoundIcon
+};
+
+export const primaryNavigation = [homeNavigation] as const;
+export const allNavigation = [
+	...primaryNavigation,
+	settingsGeneralNavigation,
+	settingsProfileNavigation,
+	settingsAppearanceNavigation
+] as const;
 export const settingsGroupNavigation = {
-	// "profile": {}
-	// account: {
-	// 	account: settingsAccountNavigation,
-	// 	billing: settingsBillingNavigation,
-	// 	usage: settingsUsageNavigation,
-	// },
+	account: {
+		profile: settingsProfileNavigation
+	},
 	app: {
 		general: settingsGeneralNavigation,
 		appearance: settingsAppearanceNavigation

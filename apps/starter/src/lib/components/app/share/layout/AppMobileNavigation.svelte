@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { EllipsisIcon, SquareArrowRightExitIcon } from '@lucide/svelte';
+	import { EllipsisIcon } from '@lucide/svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { appConfig } from '#lib/app.config.js';
-	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Drawer from '#lib/components/ui/drawer/index.js';
 	import NavigationButton from './NavigationButton.svelte';
@@ -72,14 +71,6 @@
 					</Command.List>
 				</Command.Root>
 			</div>
-			<Drawer.Footer>
-				<form method="POST" action={resolve('/auth/logout')}>
-					<Button type="submit" variant="outline" class="w-full">
-						<SquareArrowRightExitIcon aria-hidden="true" />
-						Sign out
-					</Button>
-				</form>
-			</Drawer.Footer>
 		</Drawer.Content>
 	</Drawer.Root>
 </nav>

@@ -5,11 +5,7 @@ export const appConfig = {
 		defaultMode: 'system'
 	},
 	navigation: {
-		mobileSlots: ['settings', null, null] satisfies readonly [
-			string | null,
-			string | null,
-			string | null
-		]
+		mobileSlots: [null, null, null] satisfies readonly [string | null, string | null, string | null]
 	},
 	pwa: {
 		shortName: 'Facet Starter',

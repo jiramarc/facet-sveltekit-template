@@ -30,6 +30,7 @@ export function signInPath(returnTo: string, reason?: string) {
 
 export function requirePageSession({ locals, url }: Pick<RequestEvent, 'locals' | 'url'>) {
 	if (!locals.session) redirect(303, signInPath(safeReturnPath(url.pathname + url.search)));
+	return locals.session;
 }
 
 export function requireApiSession({ locals }: Pick<RequestEvent, 'locals'>) {

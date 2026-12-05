@@ -16,12 +16,15 @@ Published-domain CRUD moves to Step 5 and the fresh-clone guide moves to Step 6.
 
 ## 4.2 Account menu and Profile
 
-- [ ] Add a shadcn-svelte account dropdown to the bottom of the desktop rail. Make the same menu available from the top bar on tablet and mobile.
-- [ ] Fetch the signed-in account from Facet on the server. Display the account name, initials avatar, and active role when available.
-- [ ] Group Profile and Settings below the account header, then Sign out in its own section. Link Profile to a read-only `/settings/profile` page.
-- [ ] Remove the Home logout card and the sign-out action in mobile More once the account menu is available on every viewport.
+- [x] Add a shadcn-svelte account dropdown to the bottom of the desktop rail. Make the same menu available from the top bar on tablet and mobile.
+- [x] Fetch the signed-in account from Facet on the server. Share the account summary through the protected layout's `AuthProvider.svelte`. Display the account name, initials avatar, and active role when available.
+- [x] Group Profile, the Appearance mode submenu, and Settings below the account header, then Sign out in its own section. Link Profile to a read-only `/settings/profile` page built with `SettingItem`.
+- [x] Place Settings above the account avatar on the desktop rail. Keep it in mobile More and the account menu, and leave its default mobile tab available for another destination.
+- [x] Remove the Home logout card and the sign-out action in mobile More once the account menu is available on every viewport.
 
 **Verify.** Open and navigate the menu with a keyboard and touch. Check the profile, Settings link, and sign-out.
+
+**Result.** Chrome verified the Profile and Settings links, keyboard and touch sign-out, and mobile route search across desktop, tablet, and mobile with a local Facet OAuth and account fixture. It also verified the fallback when Facet account details are unavailable. Svelte Check, ESLint, Prettier, and the production build passed.
 
 ## 4.3 App search and commands
 

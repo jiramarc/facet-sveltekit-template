@@ -13,6 +13,8 @@
 
 A parent creates one controller for its component tree and sets it in typed Svelte context. Children get that instance from context. Keep shared state, derived values, and actions on the controller, and keep rendering in the components.
 
+The protected layout supplies the server-loaded account summary through `AuthProvider.svelte`. Its children read `getAuthContext().account`. The value can be `null` when account details are unavailable. Route handlers and server loads enforce authentication.
+
 The controller uses a typed `BackendDataSource` subclass for its feature. The base data source exposes `list()`, `get()`, `create()`, `update()`, and `delete()` against the app's same-origin API. Add domain-specific operations to the subclass.
 
 ## App configuration
@@ -39,11 +41,13 @@ Register destinations in `src/lib/components/app/share/layout/navigation.ts`. Se
 
 The root stylesheet uses the [shadcn-svelte cursor rule](https://www.shadcn-svelte.com/docs/components/button#cursor) for enabled buttons and button roles.
 
+The signed-in layout loads an account summary from Facet on the server. Reuse `AccountDropdown.svelte` in the desktop rail and in the top bar on tablet and mobile. Use the account menu for Profile, Appearance, Settings, and Sign out. Settings also has a shortcut above the account avatar on desktop and appears in mobile More. The account submenu and the standalone ModeSwitcher share the same mode items.
+
 ## Typography
 
 Use the shared `Text.svelte` component for app typography. The `as` prop sets the HTML element and defaults to `p`. The `variant` prop sets the visual style and defaults to the style for that element. For example, `<Text as="h1" variant="h3">` keeps the page's top-level heading and uses the compact heading style. Use native list items within list variants and the shadcn-svelte Table components for tabular data.
 
-Use `SettingItem.svelte` for a shadcn-svelte Item with a title, optional description, and `action` snippet. The snippet supplies the control and its accessible name. The row stacks the control under the description on narrow screens. Use `<ModeSwitcher trigger="labeled" />` to show the selected mode in a settings row. The default trigger is icon-only.
+Use `SettingItem.svelte` for a shadcn-svelte Item with a title, optional description, and `action` snippet. Use the snippet for a read-only value or a control with an accessible name. The row stacks the control under the description on narrow screens. Use `<ModeSwitcher trigger="labeled" />` to show the selected mode in a settings row. The default trigger is icon-only.
 
 ## Shared form fields
 
