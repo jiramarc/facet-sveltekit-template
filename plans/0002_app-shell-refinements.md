@@ -28,10 +28,22 @@ Published-domain CRUD moves to Step 5 and the fresh-clone guide moves to Step 6.
 
 ## 4.3 App search and commands
 
-- [ ] Center `AppSearchBar` in `AppTopBar` and open a shadcn-svelte Command dialog.
-- [ ] Group registered routes under Navigation, Light, Dark, and System under Appearance, and enabled app commands under App actions.
-- [ ] Give each command a TypeScript file with a stable kebab-case ID and register it through an explicit index at signed-in shell startup. Share the registry between the palette and one keyboard listener.
-- [ ] Bind search to Command+K on macOS and Ctrl+K elsewhere. Display shortcuts for the platform. Include commands for opening search and Settings and toggling available sidebars. Keep sidebar and Settings commands available from the palette without default shortcuts.
-- [ ] Exclude the right sidebar command while in Settings and ensure it cannot run there.
+- [x] Center `AppSearchBar` in `AppTopBar` and open a shadcn-svelte Command dialog.
+- [x] Group registered routes under Navigation, Light, Dark, and System under Appearance, and enabled app commands under App actions.
+- [x] Give each command a TypeScript file with a stable kebab-case ID and register it through an explicit index at signed-in shell startup. Share the registry between the palette and one keyboard listener.
+- [x] Bind search to Command+K on macOS and Ctrl+K elsewhere. Display shortcuts for the platform. Include commands for opening search and Settings and toggling available sidebars. Use `Cmd+Shift+,` and `Cmd+Shift+.` for the left and right sidebars on macOS, with Control on other platforms. Show the sidebar shortcuts in the palette and in the toggle tooltips. Open Settings from the palette.
+- [x] Exclude the right sidebar command while in Settings and ensure it cannot run there.
+- [x] Provide the viewport controller from the root layout so responsive overlays and commands share the same breakpoints.
 
 **Verify.** Search and execute a route, a mode, and a sidebar command. Check the search shortcut and keyboard dismissal, and confirm the right sidebar stays closed in Settings.
+
+**Result.** Chrome verified the centered trigger, grouped search results, platform-specific shortcuts, focus on open and close, route and mode selection, and sidebar actions. The right-sidebar command stayed unavailable in Settings. Checks covered desktop, tablet, and mobile viewports.
+
+## 4.4 Floating AI assistant UI
+
+- [ ] Define the floating assistant launcher and panel, including responsive placement and keyboard behavior.
+- [ ] Agree on the assistant integration and conversation behavior before implementation.
+
+## 4.5 Custom themes
+
+- [ ] Define the custom theme controls, preview, and persistence with the user before implementation.

@@ -13,6 +13,7 @@
 		description = 'Search for a command to run...',
 		showCloseButton = false,
 		portalProps,
+		trigger,
 		children,
 		class: className,
 		...restProps
@@ -20,6 +21,7 @@
 		WithoutChildrenOrChild<CommandPrimitive.RootProps> & {
 			portalProps?: DialogPrimitive.PortalProps;
 			children: Snippet;
+			trigger?: Snippet<[Record<PropertyKey, unknown>]>;
 			title?: string;
 			description?: string;
 			showCloseButton?: boolean;
@@ -28,15 +30,22 @@
 </script>
 
 <Dialog.Root bind:open {...restProps}>
-	<Dialog.Header class="sr-only">
-		<Dialog.Title>{title}</Dialog.Title>
-		<Dialog.Description>{description}</Dialog.Description>
-	</Dialog.Header>
+	{#if trigger}
+		<Dialog.Trigger>
+			{#snippet child({ props }: { props: Record<PropertyKey, unknown> })}
+				{@render trigger(props)}
+			{/snippet}
+		</Dialog.Trigger>
+	{/if}
 	<Dialog.Content
 		class={cn('top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0', className)}
 		{showCloseButton}
 		{portalProps}
 	>
+		<Dialog.Header class="sr-only">
+			<Dialog.Title>{title}</Dialog.Title>
+			<Dialog.Description>{description}</Dialog.Description>
+		</Dialog.Header>
 		<Command {...restProps} bind:value bind:ref {children} />
 	</Dialog.Content>
 </Dialog.Root>

@@ -2,10 +2,10 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { EllipsisIcon } from '@lucide/svelte';
-	import { MediaQuery } from 'svelte/reactivity';
 	import { appConfig } from '#lib/app.config.js';
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Drawer from '#lib/components/ui/drawer/index.js';
+	import { getViewportController } from '#lib/states/viewport/viewport.controller.svelte.js';
 	import NavigationButton from './NavigationButton.svelte';
 	import {
 		allNavigation,
@@ -14,14 +14,14 @@
 		toNavigationPath
 	} from './navigation.js';
 
-	const tabletOrLarger = new MediaQuery('(min-width: 48rem)');
+	const viewport = getViewportController();
 	let open = $state(false);
 	const slots = appConfig.navigation.mobileSlots.map((id) =>
 		primaryNavigation.find((item) => item.id !== 'home' && item.id === id)
 	);
 
 	$effect(() => {
-		if (tabletOrLarger.current && open) open = false;
+		if ((viewport.isTablet || viewport.isDesktop) && open) open = false;
 	});
 
 	async function navigate(route: (typeof allNavigation)[number]['route']) {

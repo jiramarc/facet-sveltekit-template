@@ -29,7 +29,7 @@ Use `NavigationButton.svelte` for app navigation links. It provides a start-alig
 
 ### Viewport references
 
-Use Tailwind's default breakpoints for the app shell. Keep the CSS utilities and the navigation overlay media queries aligned if you customize these thresholds.
+Use Tailwind's default breakpoints for the app shell. The root layout provides `getViewportController()` to app and auth components. Use its reactive `isMobile`, `isTablet`, and `isDesktop` values for behavior. Before the browser mounts, `current` is `null`. Use CSS for responsive layout and keep the controller thresholds aligned with Tailwind.
 
 | Layout | Viewport width | Browser check |
 | --- | --- | --- |
@@ -42,6 +42,10 @@ Register destinations in `src/lib/components/app/share/layout/navigation.ts`. Se
 The root stylesheet uses the [shadcn-svelte cursor rule](https://www.shadcn-svelte.com/docs/components/button#cursor) for enabled buttons and button roles.
 
 The signed-in layout loads an account summary from Facet on the server. Reuse `AccountDropdown.svelte` in the desktop rail and in the top bar on tablet and mobile. Use the account menu for Profile, Appearance, Settings, and Sign out. Settings also has a shortcut above the account avatar on desktop and appears in mobile More. The account submenu and the standalone ModeSwitcher share the same mode items.
+
+Register app commands in the explicit index under `src/lib/commands/`. Give each command a kebab-case ID, a label, and an optional group and shortcut. Use `isAvailable` for viewport and layout constraints. The signed-in shell registers commands once. The palette and keyboard handler both use the command controller. Shortcuts default to Command on macOS and Control on other platforms. Desktop sidebar bindings use Shift with the comma (left) and period (right) keys. The bindings respect the same availability rules as the palette and skip editable controls.
+
+Use `TooltipButton.svelte` for a button with a tooltip and an optional shortcut badge. It defaults to a small ghost button and accepts regular Button props. A custom `trigger` snippet receives the tooltip bindings to spread onto its interactive element. The `shortcut` text displays the key combination. Bind the behavior in the command registry and pass `aria-keyshortcuts` where applicable.
 
 ## Typography
 

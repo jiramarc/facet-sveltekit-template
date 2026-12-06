@@ -3,10 +3,15 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { appConfig } from '#lib/app.config.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+	import {
+		ViewportController,
+		setViewportController
+	} from '#lib/states/viewport/viewport.controller.svelte.js';
 	import { asset, resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	setViewportController(new ViewportController());
 </script>
 
 <svelte:head>
